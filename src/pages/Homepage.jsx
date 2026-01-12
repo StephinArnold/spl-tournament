@@ -72,11 +72,11 @@ function Homepage() {
           />
         ))} */}
         <RoundOf24 teams={teams} matches={matches} />
-        <FinalsBracketView
+        {/* <FinalsBracketView
           matchesWithDetailsForTheFinals={matchesWithDetailsForTheFinals}
           teams={teams}
           matches={matches}
-        />
+        /> */}
       </main>
     </>
   );
