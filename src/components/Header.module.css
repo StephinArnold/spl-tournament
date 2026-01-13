@@ -13,18 +13,39 @@
     position: relative;
 }
 
-.header h1 {
-    color: var(--light-color);
+.titleContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Aligns subtitle to the right */
     z-index: 10;
+}
+
+.title {
+    color: var(--light-color);
     text-transform: uppercase;
     font-size: 3rem;
     word-spacing: 10px;
     text-shadow: 2px 2px black;
+    margin: 0;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    cursor: default;
 }
 
-.header img {
-    width: 80px;
-    z-index: 10;
+.title:hover {
+    transform: scale(1.05);
+    text-shadow: 4px 4px 15px rgba(0, 0, 0, 0.9);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgba(230, 230, 230, 0.7);
+    /* Slightly dimmer */
+    margin-top: 5px;
+    margin-right: 5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .header::before {
@@ -45,13 +66,18 @@
 }
 
 @media screen and (max-width: 620px) {
-    .header h1 {
+    .title {
         font-size: 2rem;
+        text-align: center;
+    }
+
+    .titleContainer {
+        align-items: center;
     }
 }
 
 @media screen and (max-width: 321px) {
-    .header h1 {
+    .title {
         font-size: 1.5rem;
     }
 }
