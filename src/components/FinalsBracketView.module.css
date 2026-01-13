@@ -1,0 +1,126 @@
+:root {
+    --border: 2px solid var(--light-color);
+}
+
+.finalsContainer {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 2rem;
+    background: rgb(13, 30, 98);
+    background: radial-gradient(circle, rgba(13, 30, 98, 1) 0%, rgba(47, 33, 68, 1) 100%);
+}
+
+.finalsContainer h2 {
+    color: var(--light-color);
+}
+
+.finalHeading {
+    margin-top: 50px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.bracket {
+    display: flex;
+    justify-content: space-between;
+    margin: 80px 0;
+    overflow: visible;
+    width: 100%;
+}
+
+.bracket article {
+    min-width: 250px;
+    width: 300px;
+    padding: 0 20px 0 10px;
+    width: 17%;
+}
+
+.bracket ol {
+    display: flex;
+    flex-flow: row wrap;
+    margin: 0;
+    min-height: 100%;
+    padding: 0;
+    position: relative;
+}
+
+.bracket ol li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 20px 0;
+    position: relative;
+    width: 100%;
+}
+
+
+.bracket article:not(:last-child) li::before,
+.bracket article:not(:last-child) li::after {
+    content: "";
+    display: block;
+    position: absolute;
+}
+
+.bracket article:not(:last-child) li::after {
+    right: -16px;
+    width: 15px;
+}
+
+.bracket article:not(:last-child) li:nth-child(even)::after {
+    border-bottom: var(--border);
+    border-bottom-right-radius: 0.3em;
+    border-right: var(--border);
+    bottom: 50%;
+    height: 80%;
+}
+
+.bracket article:not(:last-child) li:nth-child(odd)::after {
+    border-right: var(--border);
+    border-top: var(--border);
+    border-top-right-radius: 0.3em;
+    height: 80%;
+    top: 50%;
+}
+
+.bracket article:not(:last-child) li:nth-child(odd)::before {
+    border-top: var(--border);
+    bottom: -15%;
+    right: -186px;
+    width: 170px;
+}
+
+/* Hide connectors for Round of 24 (irregular 12->8 transition) */
+article[aria-labelledby="round-24"] li::after,
+article[aria-labelledby="round-24"] li::before {
+    display: none !important;
+}
+
+.secondArticle li:nth-child(1)::before {
+    bottom: -150%;
+}
+
+article[aria-labelledby="semi-finals"] li:first-child::before {
+    bottom: -3% !important;
+    border-top: var(--border);
+    right: -186px;
+    width: 170px;
+}
+
+article[aria-labelledby="quarter-finals"] li:nth-child(1):before,
+article[aria-labelledby="quarter-finals"] li:nth-child(3):before {
+    bottom: -6% !important;
+    border-top: var(--border);
+    right: -186px;
+    width: 170px;
+}
+
+@media screen and (max-width: 426px) {
+    :root {
+        --border: 3px solid var(--light-color);
+    }
+
+    .bracket article {
+        min-width: 220px;
+    }
+}

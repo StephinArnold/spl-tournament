@@ -1,0 +1,44 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+/* GLOBAL RESET */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0 none;
+    outline: 0 none;
+    list-style-type: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Color Variables */
+:root {
+    --blue-primary-color: #000d40;
+    --blue-secondary-color: #0D1E62;
+    --blue-tertiary-color: #143cda;
+
+    --purple-color: #213690;
+    --yellow-color: #F9BF4B;
+    --light-color: #e2e0e0;
+}

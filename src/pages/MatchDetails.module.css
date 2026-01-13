@@ -1,0 +1,367 @@
+.matchMain {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgb(25, 31, 88);
+    background: linear-gradient(309deg, rgba(25, 31, 88, 1) 10%, rgba(13, 30, 98, 1) 32%, rgba(9, 33, 23, 1) 100%);
+    min-height: 100vh;
+}
+
+.result {
+    color: var(--light-color);
+    margin-top: 50px;
+    font-size: 2rem;
+    display: flex;
+    gap: 1rem;
+    text-shadow: 1px 1px black;
+}
+
+.pitchContainer {
+    width: 100%;
+    padding: 50px 0 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+
+}
+
+.pitch {
+    height: 620px;
+    width: 450px;
+    background-image: url('/football-field-vertical.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    box-shadow: 1px 1px 10px black;
+}
+
+.wholePitch {
+    height: 620px;
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+}
+
+.wholePitch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.312);
+}
+
+.teamAPitch {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    /* background-color: lightsteelblue; */
+    height: 285px;
+    width: 450px;
+    margin-top: 35px;
+}
+
+.goalkeeperRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    padding-top: 10px;
+}
+
+.playerView {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgb(30, 42, 179);
+    border: 1px solid white;
+}
+
+.teamBColor {
+    background-color: rgb(10, 13, 63);
+
+}
+
+.number {
+    color: white;
+    font-size: 0.7rem;
+}
+
+.defenderRow,
+.midRow,
+.strikerRow {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.flexRowWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 10;
+}
+
+.row {
+    width: 103%;
+}
+
+.name {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    word-wrap: break-word;
+    z-index: 10;
+}
+
+.btnDetailsWrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.btnDetailsWrapper button {
+    padding: 0.7rem 1.3rem;
+    font-size: 1rem;
+    background-color: var(--blue-secondary-color);
+    color: var(--light-color);
+    border: 0.5px solid white;
+    text-shadow: 1px 1px black;
+}
+
+.teamABtn {
+    background-color: rgb(30, 42, 179);
+    cursor: pointer;
+}
+
+.teamABtn:hover {
+    background: rgb(6, 8, 55);
+    border: 1px solid rgb(162, 169, 162);
+    transition: 0.3s;
+}
+
+.teamBBtn {
+    cursor: pointer;
+}
+
+.teamBBtn:hover {
+    background: rgb(6, 8, 55);
+    border: 1px solid rgb(162, 169, 162);
+    transition: 0.3s;
+}
+
+.btnBack {
+    margin: 30px auto 20px;
+    text-transform: uppercase;
+    padding: 0.7rem 1.6rem;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 1.5rem;
+    background-color: var(--blue-secondary-color);
+    color: var(--light-color);
+    border: 0.5px solid white;
+    cursor: pointer;
+    text-shadow: 1px 1px black;
+}
+
+.btnBack:hover {
+    background: rgb(6, 8, 55);
+    transition: 0.3s;
+}
+
+@media screen and (max-width: 1000px) {
+    .pitchContainer {
+        flex-direction: column;
+    }
+
+    .btnDetailsWrapper {
+        margin-bottom: 40px;
+    }
+
+}
+
+@media screen and (max-width: 1000px) {
+    .pitchContainer {
+        flex-direction: column;
+    }
+
+}
+
+@media screen and (max-width: 500px) {
+    .pitch {
+        height: 550px;
+        width: 400px;
+        background-size: contain;
+    }
+
+    .row {
+        width: 90%;
+    }
+
+    .result {
+        font-size: 1.5rem;
+    }
+
+    .btnDetailsWrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .wholePitch::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 89%;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.312);
+    }
+
+    .teamAPitch {
+        gap: 3.1rem;
+    }
+}
+
+
+@media screen and (max-width: 376px) {
+    .row {
+        width: 90%;
+    }
+
+    .teamAPitch {
+        gap: 3.5rem;
+    }
+
+    .name {
+        font-size: 0.5rem;
+    }
+
+    .btnBack {
+        text-transform: uppercase;
+        padding: 0.7rem 1.5rem;
+        font-family: inherit;
+        font-size: 1.2rem;
+
+    }
+}
+
+@media screen and (max-width: 321px) {
+    .pitch {
+        height: 420px;
+        width: 300px;
+    }
+
+    .row {
+        width: 68%;
+    }
+
+    .result {
+        font-size: 1.3rem;
+    }
+
+    .teamAPitch {
+        gap: 2rem;
+    }
+}
+
+.teamsDetailsContainer {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    width: 90%;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.teamColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 300px;
+}
+
+.teamColumn h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px black;
+}
+
+.teamTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #38365d;
+}
+
+.teamTable th,
+.teamTable td {
+    padding: 10px;
+    text-align: center;
+    border: 3px solid rgb(128, 128, 131);
+    color: white;
+    text-shadow: 1px 1px black;
+}
+
+.circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    border: 0.5px solid rgb(191, 183, 183);
+}
+
+.gk {
+    background-color: rgb(8, 70, 8);
+    color: white;
+}
+
+.df {
+    background-color: rgb(69, 9, 9);
+    color: white;
+}
+
+.mf {
+    background-color: rgb(11, 44, 64);
+    color: white;
+}
+
+.fw {
+    background-color: rgb(57, 62, 4);
+    color: white;
+}
+
+@media screen and (max-width: 800px) {
+    .teamsDetailsContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .teamTable {
+        width: 100%;
+    }
+}
+
+.managerName {
+    color: #ccc;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    margin-top: -15px;
+    font-weight: 500;
+    text-shadow: 1px 1px black;
+}
