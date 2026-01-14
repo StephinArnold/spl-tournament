@@ -1,0 +1,83 @@
+.container {
+    width: 100%;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: #f0f0f0;
+    color: #333;
+    overflow: hidden;
+}
+
+.tableWrapper {
+    overflow-x: auto;
+    width: 100%;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    border-radius: 8px;
+}
+
+.teamTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 1200px;
+}
+
+.teamTable th,
+.teamTable td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    min-width: 180px;
+    border-right: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.teamTable th {
+    background-color: #0d1e62;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    border-right: 2px solid #000;
+}
+
+/* Row-specific styles */
+.teamTable tr:nth-child(1) td {
+    background-color: #e6eaff;
+    font-size: 1.1em;
+    color: #0d1e62;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.teamTable tr:nth-child(2) td {
+    background-color: #f9f9f9;
+    font-weight: 600;
+    font-style: italic;
+    color: #555;
+    text-align: center;
+}
+
+.teamTable tr:nth-child(3) td {
+    background-color: #fff;
+}
+
+.playerList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.playerList li {
+    font-size: 0.9rem;
+    padding: 4px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.playerList li:last-child {
+    border-bottom: none;
+}

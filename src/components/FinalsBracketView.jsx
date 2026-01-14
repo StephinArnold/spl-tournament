@@ -18,27 +18,17 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
 
   // Final rounds
   const roundOf16Matches = knockoutMatches.slice(0, 8);
+  const quarterFinalsMatches = knockoutMatches.slice(8, 12);
+  const semiFinalsMatches = knockoutMatches.slice(12, 14);
+  const finalMatch = knockoutMatches.slice(14, 15);
 
-  const createTBAMatches = (count, prefix) =>
-    Array(count).fill(null).map((_, i) => ({
-      ID: `${prefix}-${i}`,
-      TeamA: { Name: 'TBA', Flag: '' },
-      TeamB: { Name: 'TBA', Flag: '' },
-      Score: '` - ',
-      Date: 'TBA',
-      Order: i
-    }));
-
-  const quarterFinalsMatches = createTBAMatches(4, 'qf');
-  const semiFinalsMatches = createTBAMatches(2, 'sf');
-  const finalMatch = createTBAMatches(1, 'final');
-
-  function sortMatchesByOrder(match) {
-    // Only sort if it's the real matches (Round of 16)
-    if (match === roundOf16Matches) {
-      return match.sort((a, b) => Number(a.Order) - Number(b.Order));
+  function sortMatchesByOrder(matchesList) {
+    if (!matchesList) return [];
+    // Sort if matches have Order property
+    if (matchesList.every(m => m.Order)) {
+      return [...matchesList].sort((a, b) => Number(a.Order) - Number(b.Order));
     }
-    return match;
+    return matchesList;
   }
 
   // Initial Selection (Round of 24)
@@ -48,18 +38,22 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
       if (i + 1 < teams.length) {
         const teamA = teams[i];
         const teamB = teams[i + 1];
+        const teamAId = teamA.id || teamA.ID;
+        const teamBId = teamB.id || teamB.ID;
 
-        const actualMatch = matches?.find(m =>
-          (m.ATeamID === teamA.ID && m.BTeamID === teamB.ID) ||
-          (m.ATeamID === teamB.ID && m.BTeamID === teamA.ID)
-        );
+        const actualMatch = matches?.find(m => {
+          const mTeamA = m.ATeamID || m.teamA;
+          const mTeamB = m.BTeamID || m.teamB;
+          return (mTeamA === teamAId && mTeamB === teamBId) ||
+            (mTeamA === teamBId && mTeamB === teamAId);
+        });
 
         initialSelectionMatches.push({
-          ID: actualMatch ? actualMatch.ID : `init-${i}`,
+          ID: actualMatch ? (actualMatch.id || actualMatch.ID) : `init-${i}`,
           TeamA: teamA,
           TeamB: teamB,
-          Score: actualMatch ? actualMatch.Score : '` - ',
-          Date: actualMatch ? actualMatch.Date : '06/14/2024',
+          Score: actualMatch ? (actualMatch.Score || actualMatch.score) : '` - ',
+          Date: actualMatch ? (actualMatch.Date || actualMatch.date) : '06/14/2024',
         });
       }
     }
@@ -76,19 +70,20 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
           <h2 id='round-24'>Round of 24</h2>
           <ol>
             {initialSelectionMatches.map(match => {
-              const scoreParts = match.Score.split('-');
+              const scoreVal = match.Score;
+              const scoreParts = scoreVal.split('-');
               const scoreA = scoreParts[0]?.startsWith('`') ? scoreParts[0].slice(1) : scoreParts[0];
               const scoreB = scoreParts[1] || '';
               return (
                 <BracketItem
                   key={match.ID}
                   matchID={match.ID}
-                  teamA={match.TeamA?.Name}
-                  teamB={match.TeamB?.Name}
+                  teamA={match.TeamA?.name || match.TeamA?.Name}
+                  teamB={match.TeamB?.name || match.TeamB?.Name}
                   teamAScore={scoreA}
                   teamBScore={scoreB}
-                  flagAUrl={match.TeamA?.Flag}
-                  flagBUrl={match.TeamB?.Flag}
+                  flagAUrl={match.TeamA?.flag || match.TeamA?.Flag}
+                  flagBUrl={match.TeamB?.flag || match.TeamB?.Flag}
                   date={match.Date}
                 />
               );
@@ -102,15 +97,15 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
           <ol>
             {sortMatchesByOrder(roundOf16Matches).map(match => (
               <BracketItem
-                key={match.ID}
-                matchID={match.ID}
-                teamA={match.TeamA?.Name}
-                teamB={match.TeamB?.Name}
-                teamAScore={match.Score.split('-')[0].slice(1)}
+                key={match.id || match.ID}
+                matchID={match.id || match.ID}
+                teamA={match.TeamA?.name || match.TeamA?.Name}
+                teamB={match.TeamB?.name || match.TeamB?.Name}
+                teamAScore={match.Score.split('-')[0].replace('`', '')}
                 teamBScore={match.Score.split('-')[1]}
-                flagAUrl={match.TeamA?.Flag}
-                flagBUrl={match.TeamB?.Flag}
-                date={match.Date}
+                flagAUrl={match.TeamA?.flag || match.TeamA?.Flag}
+                flagBUrl={match.TeamB?.flag || match.TeamB?.Flag}
+                date={match.Date || match.date}
               />
             ))}
           </ol>
@@ -122,15 +117,15 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
           <ol>
             {sortMatchesByOrder(quarterFinalsMatches).map(match => (
               <BracketItem
-                key={match.ID}
-                matchID={match.ID}
-                teamA={match.TeamA?.Name}
-                teamB={match.TeamB?.Name}
-                teamAScore={match.Score.split('-')[0].slice(1)}
+                key={match.id || match.ID}
+                matchID={match.id || match.ID}
+                teamA={match.TeamA?.name || match.TeamA?.Name}
+                teamB={match.TeamB?.name || match.TeamB?.Name}
+                teamAScore={match.Score.split('-')[0].replace('`', '')}
                 teamBScore={match.Score.split('-')[1]}
-                flagAUrl={match.TeamA?.Flag}
-                flagBUrl={match.TeamB?.Flag}
-                date={match.Date}
+                flagAUrl={match.TeamA?.flag || match.TeamA?.Flag}
+                flagBUrl={match.TeamB?.flag || match.TeamB?.Flag}
+                date={match.Date || match.date}
               />
             ))}
           </ol>
@@ -142,15 +137,15 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
           <ol>
             {sortMatchesByOrder(semiFinalsMatches).map(match => (
               <BracketItem
-                key={match.ID}
-                matchID={match.ID}
-                teamA={match.TeamA?.Name}
-                teamB={match.TeamB?.Name}
-                teamAScore={match.Score.split('-')[0].slice(1)}
+                key={match.id || match.ID}
+                matchID={match.id || match.ID}
+                teamA={match.TeamA?.name || match.TeamA?.Name}
+                teamB={match.TeamB?.name || match.TeamB?.Name}
+                teamAScore={match.Score.split('-')[0].replace('`', '')}
                 teamBScore={match.Score.split('-')[1]}
-                flagAUrl={match.TeamA?.Flag}
-                flagBUrl={match.TeamB?.Flag}
-                date={match.Date}
+                flagAUrl={match.TeamA?.flag || match.TeamA?.Flag}
+                flagBUrl={match.TeamB?.flag || match.TeamB?.Flag}
+                date={match.Date || match.date}
               />
             ))}
           </ol>
@@ -162,15 +157,15 @@ function FinalsBracketView({ matchesWithDetailsForTheFinals, teams, matches }) {
           <ol>
             {finalMatch.map(match => (
               <BracketItem
-                key={match.ID}
-                matchID={match.ID}
-                teamA={match.TeamA?.Name}
-                teamB={match.TeamB?.Name}
-                teamAScore={match.Score.split('-')[0].slice(1)}
+                key={match.id || match.ID}
+                matchID={match.id || match.ID}
+                teamA={match.TeamA?.name || match.TeamA?.Name}
+                teamB={match.TeamB?.name || match.TeamB?.Name}
+                teamAScore={match.Score.split('-')[0].replace('`', '')}
                 teamBScore={match.Score.split('-')[1]}
-                flagAUrl={match.TeamA?.Flag}
-                flagBUrl={match.TeamB?.Flag}
-                date={match.Date}
+                flagAUrl={match.TeamA?.flag || match.TeamA?.Flag}
+                flagBUrl={match.TeamB?.flag || match.TeamB?.Flag}
+                date={match.Date || match.date}
               />
             ))}
           </ol>
